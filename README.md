@@ -372,3 +372,14 @@ Vendored libraries:
 - [zip.js](https://github.com/gildas-lormeau/zip.js) is licensed under the BSD-3-Clause license.
 - [fflate](https://github.com/101arrowz/fflate) is MIT licensed.
 - [PDF.js](https://mozilla.github.io/pdf.js/) is licensed under Apache.
+
+
+Install Foliate with this version of foliate-js:
+sudo apt update
+sudo apt install git meson ninja-build pkg-config gettext gjs libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev libgjs-dev
+git clone https://github.com/johnfactotum/foliate
+cd foliate
+git config submodule.src/foliate-js.url https://github.com/dragonkin550/foliate-js
+git submodule update --init --recursive
+meson setup build
+sudo ninja -C build install
