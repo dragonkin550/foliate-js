@@ -383,4 +383,9 @@ git config submodule.src/foliate-js.url https://github.com/dragonkin550/foliate-
 git submodule update --init --recursive
 meson setup build
 sudo ninja -C build install
+
+update:
+cd Documents/foliate/
+git submodule update --remote --recursive
+sudo ninja -C build install
 ```
