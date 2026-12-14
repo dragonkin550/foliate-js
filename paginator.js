@@ -294,7 +294,6 @@ class View {
         const doc = this.document
         setStylesImportant(doc.documentElement, {
             'box-sizing': 'border-box',
-            'padding': vertical ? `${gap}px 0` : `0 ${gap}px`,
             'column-width': 'auto',
             'height': 'auto',
             'width': 'auto',
@@ -319,7 +318,6 @@ class View {
             ...(vertical
                 ? { 'width': `${width}px` }
                 : { 'height': `${height}px` }),
-            'padding': vertical ? `${gap / 2}px 0` : `0 ${gap / 2}px`,
             'overflow': 'hidden',
             // force wrap long words
             'overflow-wrap': 'break-word',
@@ -334,6 +332,7 @@ class View {
             'max-height': 'none',
             'max-width': 'none',
             'margin': '0',
+            'paddingBottom': '10em',
         })
         this.setImageSize()
         this.expand()
