@@ -232,14 +232,12 @@ class View {
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            'padding-bottom': '20em',
         })
         Object.assign(this.#iframe.style, {
             overflow: 'hidden',
             border: '0',
             display: 'none',
             width: '100%', height: '100%',
-            'padding-bottom': '20em',
         })
         // `allow-scripts` is needed for events because of WebKit bug
         // https://bugs.webkit.org/show_bug.cgi?id=218086
@@ -299,6 +297,7 @@ class View {
             'column-width': 'auto',
             'height': 'auto',
             'width': 'auto',
+            'padding-bottom': '20em',
         })
         setStylesImportant(doc.body, {
             [vertical ? 'max-height' : 'max-width']: `${columnWidth}px`,
@@ -334,7 +333,6 @@ class View {
             'max-height': 'none',
             'max-width': 'none',
             'margin': '0',
-            'padding-bottom': '20em',
         })
         this.setImageSize()
         this.expand()
@@ -508,7 +506,6 @@ export class Paginator extends HTMLElement {
             grid-column: 2 / 5;
             grid-row: 2;
             overflow: hidden;
-            'padding-bottom': '20em',
         }
         :host([flow="scrolled"]) #container {
             grid-column: 1 / -1;
