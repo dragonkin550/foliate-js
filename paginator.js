@@ -301,7 +301,7 @@ class View {
         })
         setStylesImportant(doc.body, {
             [vertical ? 'max-height' : 'max-width']: `${columnWidth}px`,
-            'margin': 'auto',
+            'margin': 'auto', 'paddingBottom': '10em',
         })
         this.setImageSize()
         this.expand()
