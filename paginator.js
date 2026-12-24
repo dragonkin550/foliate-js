@@ -297,7 +297,7 @@ class View {
             'column-width': 'auto',
             'height': 'auto',
             'width': 'auto',
-            'padding-bottom': '750px',
+            'padding-bottom': '720px',
         })
         setStylesImportant(doc.body, {
             [vertical ? 'max-height' : 'max-width']: `${columnWidth}px`,
