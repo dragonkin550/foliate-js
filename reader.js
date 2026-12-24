@@ -192,13 +192,6 @@ class Reader {
         const step = isScrolled ? this.view.renderer.lineHeight : undefined
         if (k === 'ArrowLeft' || k === 'h') this.view.goLeft()
         else if (k === 'ArrowRight' || k === 'l') this.view.goRight()
-        else if (k === 'ArrowUp' || k === 'k') {
-            event.preventDefault()
-            this.view.prev(step)
-        } else if (k === 'ArrowDown' || k === 'j') {
-            event.preventDefault()
-            this.view.next(step)
-        } 
     }
     #onLoad({ detail: { doc } }) {
         doc.addEventListener('keydown', this.#handleKeydown.bind(this))
