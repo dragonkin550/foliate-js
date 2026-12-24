@@ -980,16 +980,6 @@ export class Paginator extends HTMLElement {
                     doc.head.append($style)
                     this.#styleMap.set(doc, [$styleBefore, $style])
                 }
-                doc.addEventListener('keydown', event => {
-                    if (!this.scrolled) return
-                    if (event.key === 'ArrowUp') {
-                        event.preventDefault()
-                        this.prev(this.lineHeight)
-                    } else if (event.key === 'ArrowDown') {
-                        event.preventDefault()
-                        this.next(this.lineHeight)
-                    }
-                })
                 onLoad?.({ doc, index })
             }
             const beforeRender = this.#beforeRender.bind(this)
@@ -1046,7 +1036,7 @@ export class Paginator extends HTMLElement {
         if (!this.#view) return true
         if (this.scrolled) {
             if (this.start > 0) {
-                const step = distance ?? Math.max(1, this.size - this.lineHeight * 2)
+                const step = distance != null ? this.lineHeight : Math.max(1, this.size - this.lineHeight * 2)
                 return this.#scrollTo(Math.max(0, this.start - step), null, true)
             }
             return true
@@ -1059,7 +1049,7 @@ export class Paginator extends HTMLElement {
         if (!this.#view) return true
         if (this.scrolled) {
             if (this.viewSize - this.end > 2) {
-                const target = distance ? this.start + distance : Math.max(this.start + 1, this.end - this.lineHeight * 2)
+                const target = distance != null ? this.start + this.lineHeight : Math.max(this.start + 1, this.end - this.lineHeight * 2)
                 return this.#scrollTo(Math.min(this.viewSize, target), null, true)
             }
             return true
