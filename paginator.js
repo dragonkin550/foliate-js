@@ -1023,11 +1023,22 @@ export class Paginator extends HTMLElement {
         const resolved = await target
         if (this.#canGoToIndex(resolved.index)) return this.#goTo(resolved)
     }
+    #getLineBuffer() {
+        const doc = this.#view?.document
+        if (!doc?.body) return 50
+        const style = getComputedStyle(doc.body)
+        const lineHeight = parseFloat(style.lineHeight)
+            || (parseFloat(style.fontSize) * 1.5)
+            || 25
+        return Math.round(lineHeight * 2)
+    }
     #scrollPrev(distance) {
         if (!this.#view) return true
         if (this.scrolled) {
-            if (this.start > 0) return this.#scrollTo(
-                Math.max(0, this.start - (distance ?? this.size)), null, true)
+            if (this.start > 0) {
+                const step = distance ?? Math.max(1, this.size - this.#getLineBuffer())
+                return this.#scrollTo(Math.max(0, this.start - step), null, true)
+            }
             return true
         }
         if (this.atStart) return
@@ -1037,15 +1048,17 @@ export class Paginator extends HTMLElement {
     #scrollNext(distance) {
         if (!this.#view) return true
         if (this.scrolled) {
-            if (this.viewSize - this.end > 2) return this.#scrollTo(
-                Math.min(this.viewSize, distance ? this.start + distance : this.end), null, true)
+            if (this.viewSize - this.end > 2) {
+                const target = distance ? this.start + distance : Math.max(this.start + 1, this.end - this.#getLineBuffer())
+                return this.#scrollTo(Math.min(this.viewSize, target), null, true)
+            }
             return true
         }
         if (this.atEnd) return
         const page = this.page + 1
         const pages = this.pages
         return this.#scrollToPage(page, 'page', true).then(() => page >= pages - 1)
-    }
+    }  
     get atStart() {
         return this.#adjacentIndex(-1) == null && this.page <= 1
     }
