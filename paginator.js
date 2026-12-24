@@ -256,7 +256,16 @@ class View {
             this.#iframe.addEventListener('load', () => {
                 const doc = this.document
                 afterLoad?.(doc)
-
+                doc.addEventListener('keydown', event => {
+                    if (!this.scrolled) return
+                    if (event.key === 'ArrowUp') {
+                        event.preventDefault()
+                        this.prev(this.lineHeight)
+                    } else if (event.key === 'ArrowDown') {
+                        event.preventDefault()
+                        this.next(this.lineHeight)
+                    }
+                })
                 // it needs to be visible for Firefox to get computed style
                 this.#iframe.style.display = 'block'
                 const { vertical, rtl } = getDirection(doc)
