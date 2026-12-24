@@ -297,11 +297,11 @@ class View {
             'column-width': 'auto',
             'height': 'auto',
             'width': 'auto',
-            'padding-bottom': '30em',
+            'padding-bottom': '950px',
         })
         setStylesImportant(doc.body, {
             [vertical ? 'max-height' : 'max-width']: `${columnWidth}px`,
-            'margin': 'auto', 'paddingBottom': '10em',
+            'margin': 'auto', 'paddingBottom': '5em',
         })
         this.setImageSize()
         this.expand()
